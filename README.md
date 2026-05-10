@@ -21,7 +21,7 @@ graph TD
     UI -->|1. GET /api/registry| Registry
     UI -->|2. POST /api/schedules| API
     API -->|3. Validates via Zod| Registry
-    API -->|4. client.schedule.create()| Temporal
+    API -->|4. client.schedule.create| Temporal
     Temporal -.->|5. Timer fires| Worker
     Worker -->|6. Executes Workflow| Registry
 ```
