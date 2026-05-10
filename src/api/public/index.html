@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temporal Job Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🕐 Temporal Job Scheduler</h1>
+      <nav>
+        <button id="btn-create-tab" class="active">Create Schedule</button>
+        <button id="btn-list-tab">View Schedules</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Create Schedule View -->
+      <section id="view-create" class="view active">
+        <form id="form-create">
+          
+          <div class="form-group">
+            <label for="jobName">Job Name</label>
+            <input type="text" id="jobName" name="jobName" required pattern="^[a-zA-Z0-9\- _]+$" placeholder="my-daily-task">
+            <small>Letters, numbers, spaces, underscores, and hyphens only.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="jobType">Job Type</label>
+            <select id="jobType" name="jobType" required>
+              <option value="" disabled selected>Loading...</option>
+            </select>
+            <p id="jobTypeDescription" class="hint"></p>
+          </div>
+
+          <!-- Dynamic payload fields go here -->
+          <fieldset id="dynamic-payload-fields">
+            <legend>Job Configuration</legend>
+            <div id="dynamic-fields-container">
+              <em>Select a Job Type first.</em>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Schedule</legend>
+            
+            <div class="form-group row">
+              <label><input type="radio" name="specType" value="one-time" checked> One-time</label>
+              <label><input type="radio" name="specType" value="cron"> Cron</label>
+              <label><input type="radio" name="specType" value="interval"> Interval</label>
+            </div>
+
+            <!-- One-time config -->
+            <div id="spec-one-time" class="spec-config active">
+              <div class="form-group">
+                <label for="runAt">Run At (Local Time)</label>
+                <input type="datetime-local" id="runAt" name="runAt">
+              </div>
+            </div>
+
+            <!-- Cron config -->
+            <div id="spec-cron" class="spec-config">
+              <div class="form-group">
+                <label for="cronExpression">Cron Expression</label>
+                <input type="text" id="cronExpression" name="cronExpression" placeholder="0 9 * * 1-5">
+                <small>e.g., 0 9 * * 1-5 (Weekdays at 9am)</small>
+              </div>
+            </div>
+
+            <!-- Interval config -->
+            <div id="spec-interval" class="spec-config">
+              <div class="form-group row">
+                <input type="number" id="intervalValue" name="intervalValue" placeholder="10" min="1" style="width: 80px;">
+                <select id="intervalUnit" name="intervalUnit">
+                  <option value="minutes">Minutes</option>
+                  <option value="hours">Hours</option>
+                  <option value="days">Days</option>
+                </select>
+              </div>
+            </div>
+
+          </fieldset>
+
+          <div id="form-error" class="error-msg"></div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">Create Schedule</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- List Schedules View -->
+      <section id="view-list" class="view">
+        <button id="btn-refresh" class="btn-secondary">Refresh</button>
+        <table id="schedules-table">
+          <thead>
+            <tr>
+              <th>Schedule ID</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
