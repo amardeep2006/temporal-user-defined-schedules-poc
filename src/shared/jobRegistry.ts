@@ -64,7 +64,7 @@ export const JOB_REGISTRY: Record<string, JobRegistryEntry> = {
         label: 'URL',
         type: 'url',
         required: true,
-        placeholder: 'https://example.com/webhook',
+        placeholder: 'https://httpbin.org/anything',
       },
       {
         name: 'method',
