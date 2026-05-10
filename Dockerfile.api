@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:24-bookworm-slim AS builder
 
 WORKDIR /usr/src/app
 
@@ -8,7 +8,7 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-FROM node:24-alpine
+FROM node:24-bookworm-slim
 
 WORKDIR /usr/src/app
 
@@ -18,7 +18,7 @@ RUN npm install --omit=dev
 
 COPY --from=builder /usr/src/app/dist ./dist
 # Copy public UI files for Express to serve
-COPY --from=builder /usr/src/app/src/api/public ./src/api/public
+COPY --from=builder /usr/src/app/src/api/public ./dist/api/public
 
 ENV NODE_ENV=production
 ENV API_PORT=3000
